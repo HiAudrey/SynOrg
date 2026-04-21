@@ -1,246 +1,232 @@
 # SynOrg
 
-**An AI-native organization powered by multi-agent systems.**
+**A goal-driven multi-agent system with an exploration–execution architecture.**
 
-SynOrg is a simulation framework where autonomous agents collaborate as a company — with roles, memory, incentives, and evolving behavior.
+SynOrg is not a role-based AI company simulator.
+It is a system where ideas are explored through a swarm of agents, then refined and executed through a structured organizational layer.
 
-Unlike typical multi-agent pipelines, SynOrg models a *living organization*: agents make decisions, coordinate, evaluate each other, and improve over time.
+In short:
 
----
-
-## ✨ Why SynOrg?
-
-Most multi-agent systems today are:
-
-* linear (planner → executor → reviewer)
-* stateless (no long-term memory)
-* scripted (no real autonomy)
-
-SynOrg is different:
-
-* 🧠 **Persistent agents** with memory and identity
-* 🏢 **Organizational structure** (PM, Engineer, Designer, HR, etc.)
-* ⚖️ **Incentives & evaluation** (performance, tradeoffs, feedback)
-* 🔁 **Non-linear collaboration** (agents can interrupt, escalate, delegate)
-* 📈 **Learning over time** (agents adapt based on outcomes)
+> Swarm explores. SynOrg decides. SynOrg executes. The loop learns.
 
 ---
 
-## 🧩 Core Concepts
+## Why this exists
 
-### 1. Agents as Employees
+Most multi-agent systems fall into two extremes:
 
-Each agent has:
+* Too rigid → role-based pipelines that behave like scripts
+* Too chaotic → free-form agents that never converge
 
-* a role (e.g., PM, Engineer, HR)
-* goals (individual + company-level)
-* memory (task history, feedback, outcomes)
-* decision-making capability
+SynOrg sits between them.
 
-### 2. The Organization Layer
+It separates:
 
-SynOrg is not just agents — it’s a system:
-
-* task allocation
-* communication channels
-* conflict resolution
-* performance tracking
-
-### 3. HR System
-
-A dedicated HR agent manages:
-
-* hiring / firing
-* performance reviews
-* role assignment
-* team restructuring
-
-### 4. Shared & Private Memory
-
-* Shared memory: project context, decisions, artifacts
-* Private memory: agent-specific experiences and preferences
-
-### 5. Emergent Behavior
-
-Agents are not strictly scripted:
-
-* they can disagree
-* they can escalate issues
-* they can propose better approaches
+* **Exploration (Swarm layer)** → generate and evolve ideas
+* **Execution (Org layer)** → select, refine, and ship results
 
 ---
 
-## 🚀 Demo: GhostCompany
+## Core idea
 
-> Give it an idea. It behaves like a small team trying to get something done.
+A single goal drives everything.
 
-### What happens
+Example:
 
-You run this:
+> “Build a journaling app for anxiety”
 
-```bash
-python run.py --idea "build a simple journaling app"
+Instead of assigning fixed roles immediately, the system:
+
+1. Generates multiple possible directions
+2. Lets them compete and improve through critique
+3. Selects the strongest direction
+4. Refines it through structured agents
+5. Produces an executable result
+
+Then repeats with feedback.
+
+---
+
+## System design
+
+### 1. Swarm Layer (Exploration Engine)
+
+No roles. No hierarchy.
+Just iterative thinking.
+
+Agents in this layer:
+
+* propose solutions
+* critique other solutions
+* merge and mutate ideas
+
+Key behavior:
+
+* diversity first
+* competition through scoring
+* convergence through selection pressure
+
+---
+
+### 2. SynOrg Layer (Execution System)
+
+Once a direction is selected, structure takes over.
+
+Agents:
+
+* PM → clarifies scope and constraints
+* Engineer → validates feasibility and implementation
+* Designer → simplifies user experience
+* HR → checks clarity, alignment, and stops ambiguity
+
+Key behavior:
+
+* reduce complexity
+* enforce constraints
+* turn ideas into something buildable
+
+---
+
+### 3. Feedback Loop
+
+Execution results are fed back into the swarm.
+
+The system learns:
+
+* what worked
+* what failed
+* what should change next time
+
+---
+
+## Architecture overview
+
 ```
-
-Then you’ll see something like:
-
-* The PM sketches a rough plan
-* The engineer pushes back on scope
-* The designer suggests simplifying the experience
-* HR jumps in and asks: “what does success even mean here?”
-* They adjust the plan and move forward
-* At the end, they reflect and suggest improvements
-
-It doesn’t feel like a straight pipeline. It feels like a slightly messy, real conversation.
-
----
-
-### Example output
-
-```
-[PM] Drafting a basic product idea...
-[Engineer] This is too broad. Suggest cutting to a smaller MVP.
-[Designer] Let’s reduce friction — fewer features, calmer UI.
-[HR] Before building: what metric defines success?
-[PM] Updated: daily prompt + private notes + mood tag
-[Engineer] OK, this is buildable. Planning structure...
-...
-[Team] v0 done. Reviewing what worked / what didn’t.
-```
-
----
-
-### What to look for
-
-* Agents don’t just agree — they push back
-* Plans change midway
-* Someone slows things down when needed (HR)
-* Later runs get a bit sharper if memory is on
-
----
-
-### Try a few variations
-
-```bash
-# quick run
-python run.py --demo
-
-# more chaotic discussion
-python run.py --idea "launch a crypto exchange" --temperature 0.9
-
-# run twice and compare
-python run.py --idea "journaling app" --persist
+        Goal
+         ↓
+   Swarm Layer
+ (generate + evolve)
+         ↓
+   Selection Step
+         ↓
+   SynOrg Layer
+ (refine + execute)
+         ↓
+      Output
+         ↓
+   Feedback Memory
+         ↺
 ```
 
 ---
 
-### What this is (and isn’t)
+## What makes this different
 
-This isn’t a perfect simulation of a company.
+### Not a role-play system
 
-It’s a step toward something that can:
+Agents are not fixed identities doing fixed jobs.
 
-* coordinate
-* disagree
-* adjust
+### Not a pipeline
 
-without being fully scripted.
+There is iteration, conflict, and revision.
 
----
+### Not purely autonomous chaos
 
-## 🏗️ Architecture (High-Level)
-
-```
-User Input
-   ↓
-Task Router
-   ↓
-Agent Layer (PM / Engineer / Designer / HR)
-   ↓
-Memory System (shared + private)
-   ↓
-Decision Engine
-   ↓
-Execution + Feedback Loop
-```
+There is structure where it matters: selection and execution.
 
 ---
 
-## 🛠️ Getting Started
+## Demo concept (GhostCompany mode)
 
-### Installation
+Input:
+
+> build a simple journaling app
+
+What happens:
+
+* multiple solution paths are generated
+* agents critique and reshape them
+* weak ideas are discarded
+* a final direction is selected
+* structured agents refine and implement
+* system produces a minimal working version
+
+Then it reflects and improves.
+
+---
+
+## Running the system
 
 ```bash
 git clone https://github.com/yourname/synorg.git
 cd synorg
 pip install -r requirements.txt
+python run.py --demo
 ```
 
-### Run a basic simulation
+---
+
+## Demo modes
+
+### Standard run
 
 ```bash
-python run.py
+python run.py --idea "build a journaling app"
+```
+
+### Exploration-heavy (more swarm behavior)
+
+```bash
+python run.py --idea "launch a productivity tool" --swarm-intensity high
+```
+
+### Execution-heavy (more structured output)
+
+```bash
+python run.py --idea "simple todo app" --strict
 ```
 
 ---
 
-## 🧪 Roadmap
+## Roadmap
 
-### v0.1 — Core System
+### Phase 1 — Core loop
 
-* [ ] Role-based agents
-* [ ] Basic task execution
-* [ ] Shared memory
+* Swarm generation
+* Critique + scoring system
+* Basic SynOrg execution layer
 
-### v0.2 — Organization
+### Phase 2 — Stability
 
-* [ ] HR agent
-* [ ] Performance evaluation
-* [ ] Task delegation
+* Memory system
+* Better selection logic
+* Controlled convergence
 
-### v0.3 — Autonomy
+### Phase 3 — Learning system
 
-* [ ] Non-linear agent interaction
-* [ ] Conflict resolution
-* [ ] Dynamic decision-making
-
-### v0.4 — Learning Organization
-
-* [ ] Long-term memory
-* [ ] Agent improvement
-* [ ] Strategy evolution
+* Feedback-based improvement
+* Repeated task optimization
+* Emergent strategy patterns
 
 ---
 
-## 🔬 Research Directions
+## Research directions
 
-* Emergent coordination in multi-agent systems
-* Incentive design for AI organizations
-* Memory and identity in long-running agents
-* Autonomous decision-making under uncertainty
-
----
-
-## 🤝 Contributing
-
-We welcome contributions from:
-
-* AI engineers
-* researchers
-* system designers
-
-Open an issue or submit a PR.
+* Exploration vs execution balance in AI systems
+* Emergent coordination without fixed roles
+* Multi-agent convergence dynamics
+* LLM-based evolutionary optimization
 
 ---
 
-## 📄 License
+## Philosophy
 
-MIT License
+This system is built around a simple idea:
+
+> Intelligence is not a role structure. It is a cycle of exploration, conflict, and refinement.
 
 ---
 
-## ⭐ Vision
+## License
 
-SynOrg explores a fundamental question:
-
-> *What happens when organizations are no longer made of humans — but of intelligence itself?*
+MIT
